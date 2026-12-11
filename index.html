@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>میهن | کمپین تعاملی طعم‌ها</title>
+  <link href="https://cdn.jsdelivr.net/gh/rastikerdar/vazirmatn@v33.003/Vazirmatn-font-face.css" rel="stylesheet" />
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Vazirmatn', sans-serif;
+      background: #10131a;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      z-index: 100;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px 6%;
+      background: linear-gradient(to bottom, rgba(16, 19, 26, 0.88), transparent);
+      pointer-events: none;
+    }
+
+    .brand-logo {
+      font-size: 1.45rem;
+      font-weight: 800;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      pointer-events: auto;
+    }
+
+    .brand-dot {
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #e63946;
+      box-shadow: 0 0 14px #e63946;
+    }
+
+    .nav-dots {
+      display: flex;
+      gap: 8px;
+      pointer-events: auto;
+      background: rgba(255, 255, 255, 0.08);
+      padding: 7px 14px;
+      border-radius: 50px;
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .nav-dots a {
+      color: #e2e8f0;
+      text-decoration: none;
+      font-size: 0.82rem;
+      padding: 4px 10px;
+      border-radius: 20px;
+      transition: 0.3s;
+    }
+
+    .nav-dots a:hover {
+      background: rgba(255, 255, 255, 0.18);
+      color: #fff;
+    }
+
+    .hero-wrapper {
+      position: relative;
+      width: 100vw;
+      height: 100vh;
+      overflow: hidden;
+      background: #10131a;
+    }
+
+    .hero-wrapper video {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      z-index: 1;
+      will-change: transform;
+    }
+
+    .vignette {
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at center, transparent 55%, rgba(16, 19, 26, 0.65) 100%);
+      z-index: 2;
+      pointer-events: none;
+    }
+
+    .story-step {
+      position: absolute;
+      z-index: 3;
+      max-width: 540px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .step-1 { top: 50%; right: 7%; transform: translateY(-40%); }
+    .step-2 {
+      bottom: 12%;
+      right: 7%;
+      background: rgba(20, 24, 34, 0.78);
+      backdrop-filter: blur(14px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 24px 30px;
+      border-radius: 24px;
+    }
+    .step-3 {
+      top: 14%;
+      left: 50%;
+      transform: translateX(-50%);
+      text-align: center;
+      width: 90%;
+      max-width: 720px;
+    }
+
+    .pill {
+      display: inline-block;
+      background: rgba(244, 180, 65, 0.2);
+      color: #ffd166;
+      border: 1px solid rgba(244, 180, 65, 0.45);
+      padding: 5px 14px;
+      border-radius: 50px;
+      font-size: 0.85rem;
+      margin-bottom: 12px;
+    }
+
+    .hero-wrapper h1, .hero-wrapper h2 {
+      font-size: 2.7rem;
+      font-weight: 800;
+      line-height: 1.25;
+      margin-bottom: 12px;
+      text-shadow: 0 8px 30px rgba(0, 0, 0, 0.85);
+    }
+
+    .hero-wrapper p {
+      font-size: 1.1rem;
+      line-height: 1.75;
+      color: #f1f5f9;
+    }
+
+    .scroll-cue {
+      position: absolute;
+      bottom: 28px;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 4;
+      font-size: 0.88rem;
+      color: #e2e8f0;
+      background: rgba(16, 19, 26, 0.72);
+      padding: 8px 20px;
+      border-radius: 50px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      white-space: nowrap;
+    }
+
+    .product-stage {
+      position: relative;
+      width: 100vw;
+      min-height: 95vh;
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 60px 8%;
+      background: linear-gradient(135deg, #161b26 0%, #10131a 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .ambient-glow {
+      position: absolute;
+      width: 55vw;
+      height: 55vw;
+      border-radius: 50%;
+      filter: blur(120px);
+      opacity: 0.35;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .stage-info {
+      position: relative;
+      z-index: 4;
+      width: 44%;
+      max-width: 520px;
+    }
+
+    .stage-number {
+      font-size: 0.88rem;
+      letter-spacing: 1px;
+      color: rgba(255, 255, 255, 0.6);
+      margin-bottom: 10px;
+      display: block;
+    }
+
+    .stage-info h2 {
+      font-size: 2.9rem;
+      font-weight: 800;
+      line-height: 1.2;
+      margin-bottom: 16px;
+    }
+
+    .stage-info p {
+      font-size: 1.1rem;
+      line-height: 1.85;
+      color: #e2e8f0;
+      margin-bottom: 28px;
+    }
+
+    .stage-specs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-top: 20px;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .spec-badge {
+      background: rgba(255, 255, 255, 0.09);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 7px 16px;
+      border-radius: 50px;
+      font-size: 0.88rem;
+      color: #f8fafc;
+    }
+
+    .stage-visual {
+      position: relative;
+      z-index: 3;
+      width: 50%;
+      height: 72vh;
+      border-radius: 32px;
+      overflow: hidden;
+      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: #1a202c;
+      perspective: 1000px;
+      transform-style: preserve-3d;
+      will-change: transform;
+    }
+
+    .stage-visual img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      will-change: transform;
+    }
+
+    .product-stage.reverse {
+      flex-direction: row-reverse;
+    }
+
+    .collection-section {
+      position: relative;
+      padding: 100px 8% 90px;
+      background: linear-gradient(180deg, #171d29 0%, #11151e 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.09);
+    }
+
+    .collection-header {
+      text-align: center;
+      max-width: 680px;
+      margin: 0 auto 45px;
+    }
+
+    .collection-header h2 {
+      font-size: 2.5rem;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .collection-header p {
+      color: #cbd5e1;
+      font-size: 1.05rem;
+      line-height: 1.75;
+    }
+
+    .filter-tabs {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 45px;
+    }
+
+    .filter-btn {
+      background: rgba(255, 255, 255, 0.07);
+      color: #e2e8f0;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 10px 22px;
+      border-radius: 50px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .filter-btn.active, .filter-btn:hover {
+      background: #e63946;
+      color: #fff;
+      border-color: #e63946;
+      box-shadow: 0 8px 25px rgba(230, 57, 70, 0.35);
+    }
+
+    .collection-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 24px;
+    }
+
+    .flavor-card {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 24px;
+      padding: 28px 24px;
+      transition: transform 0.35s ease, border-color 0.35s ease, background 0.35s ease;
+    }
+
+    .flavor-card:hover {
+      transform: translateY(-8px);
+      border-color: rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .flavor-tag {
+      display: inline-block;
+      font-size: 0.78rem;
+      padding: 4px 12px;
+      border-radius: 50px;
+      margin-bottom: 16px;
+      background: rgba(255, 255, 255, 0.1);
+      color: #ffd166;
+    }
+
+    .flavor-card h3 {
+      font-size: 1.35rem;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .flavor-card p {
+      font-size: 0.95rem;
+      line-height: 1.7;
+      color: #cbd5e1;
+      margin-bottom: 20px;
+    }
+
+    .flavor-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.85rem;
+      color: #e2e8f0;
+      padding-top: 14px;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    footer {
+      text-align: center;
+      padding: 42px 6%;
+      background: #0b0e14;
+      color: #94a3b8;
+      font-size: 0.9rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    @media (max-width: 900px) {
+      .hero-wrapper h1, .hero-wrapper h2 { font-size: 1.85rem; }
+      .hero-wrapper p { font-size: 0.96rem; }
+      .step-1 { right: 5%; left: 5%; max-width: none; }
+      .step-2 { right: 5%; left: 5%; bottom: 14%; padding: 18px 20px; }
+      .product-stage, .product-stage.reverse {
+        flex-direction: column-reverse;
+        justify-content: center;
+        gap: 24px;
+        padding: 85px 5% 50px;
+        min-height: auto;
+      }
+      .stage-info, .stage-visual { width: 100%; }
+      .stage-visual { height: 36vh; border-radius: 22px; }
+      .stage-info h2 { font-size: 2rem; }
+      .nav-dots { display: none; }
+      .collection-header h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="brand-logo">
+      <span class="brand-dot"></span>
+      <span>بستنی میهن</span>
+    </div>
+    <nav class="nav-dots">
+      <a href="#hero">آغاز</a>
+      <a href="#kimak">کیماک</a>
+      <a href="#dream">3Dream</a>
+      <a href="#sohan">سوهان بستنی</a>
+      <a href="#mango">انبه سه‌بعدی</a>
+      <a href="#more-flavors">سایر طعم‌ها</a>
+    </nav>
+  </header>
+
+  <section id="hero" class="hero-wrapper">
+    <video id="hero-video" src="video.mp4" playsinline muted preload="auto"></video>
+    <div class="vignette"></div>
+
+    <div class="story-step step-1">
+      <span class="pill">تجربه تعاملی و سینمایی</span>
+      <h1>وقتی طعم‌ها جان می‌گیرند</h1>
+      <p>به پایین اسکرول کنید تا دنیای متنوع بستنی‌های میهن با تمام جزئیات پیش چشم شما ظاهر شود.</p>
+    </div>
+
+    <div class="story-step step-2">
+      <span class="pill">تنوع بی‌نظیر</span>
+      <h2>شکلات خالص، پسته، انبه و کارامل</h2>
+      <p>هر محصول را در ادامه با نمای استودیویی اختصاصی و بافت واقعی مواد اولیه ببینید.</p>
+    </div>
+
+    <div class="story-step step-3">
+      <span class="pill">کلکسیون ویژه</span>
+      <h2>انتخاب اول خانواده ایرانی</h2>
+    </div>
+
+    <div class="scroll-cue">↓ برای ورود به صحنه هر محصول اسکرول کنید</div>
+  </section>
+
+  <section id="kimak" class="product-stage">
+    <div class="ambient-glow" style="background: #d97706; left: 10%; top: 15%;"></div>
+    <div class="stage-info">
+      <span class="stage-number">۰۱ / ستاره شکلاتی</span>
+      <h2 style="color: #fbbf24;">بستنی چوبی کیماک</h2>
+      <p>لایه‌ای از شکلات تلخ و شیرین با توپک‌های ترد بیسکویتی و مغز سس شکلات غلیظ که در هر لایه بافتی متمایز و هیجان‌انگیز خلق می‌کند.</p>
+      <div class="stage-specs">
+        <span class="spec-badge">شکلات تلخ و شیرین</span>
+        <span class="spec-badge">توپک‌های کرانچی</span>
+        <span class="spec-badge">وزن: ۷۵ گرم</span>
+      </div>
+    </div>
+    <div class="stage-visual">
+      <img src="kimak.jpg" alt="بستنی کیماک میهن" />
+    </div>
+  </section>
+
+  <section id="dream" class="product-stage reverse">
+    <div class="ambient-glow" style="background: #f59e0b; right: 10%; top: 15%;"></div>
+    <div class="stage-info">
+      <span class="stage-number">۰۲ / تجربه کپسولی</span>
+      <h2 style="color: #fcd34d;">بستنی ویژه 3Dream</h2>
+      <p>ترکیب رویایی شکلات شیری مرغوب، ترافل‌های برشته فندق و بافت خامه‌ای لطیف در بسته‌بندی کپسولی مدرن برای علاقه‌مندان به طعم‌های اصیل.</p>
+      <div class="stage-specs">
+        <span class="spec-badge">فندق برشته</span>
+        <span class="spec-badge">بسته‌بندی کپسولی</span>
+        <span class="spec-badge">وزن: ۷۵ گرم</span>
+      </div>
+    </div>
+    <div class="stage-visual">
+      <img src="dream.jpg" alt="بستنی 3Dream میهن" />
+    </div>
+  </section>
+
+  <section id="sohan" class="product-stage">
+    <div class="ambient-glow" style="background: #10b981; left: 10%; top: 15%;"></div>
+    <div class="stage-info">
+      <span class="stage-number">۰۳ / اصالت ایرانی</span>
+      <h2 style="color: #6ee7b7;">سوهان بستنی زعفرانی</h2>
+      <p>پیوند هنرمندانه طعم اصیل سوهان قم، زعفران اعلا و خلال پسته سبز تازه با بستنی خامه‌ای سنتی میهن در یک ترکیب ماندگار.</p>
+      <div class="stage-specs">
+        <span class="spec-badge">زعفران و پسته تازه</span>
+        <span class="spec-badge">طعم اصیل سوهان</span>
+        <span class="spec-badge">وزن: ۶۰ گرم</span>
+      </div>
+    </div>
+    <div class="stage-visual">
+      <img src="sohan.jpg" alt="سوهان بستنی میهن" />
+    </div>
+  </section>
+
+  <section id="mango" class="product-stage reverse">
+    <div class="ambient-glow" style="background: #f97316; right: 10%; top: 15%;"></div>
+    <div class="stage-info">
+      <span class="stage-number">۰۴ / طراوت استوایی</span>
+      <h2 style="color: #fdba74;">بستنی کپسولی انبه</h2>
+      <p>بستنی سه‌بعدی با پوره طبیعی انبه‌های استوایی، طراوت خنک و بافتی ابریشمی که حس میوه تازه را در هر لحظه زنده می‌کند.</p>
+      <div class="stage-specs">
+        <span class="spec-badge">پوره طبیعی انبه</span>
+        <span class="spec-badge">بافت سه‌لایه</span>
+        <span class="spec-badge">وزن: ۷۰ گرم</span>
+      </div>
+    </div>
+    <div class="stage-visual">
+      <img src="mango.jpg" alt="بستنی انبه میهن" />
+    </div>
+  </section>
+
+  <section id="more-flavors" class="collection-section">
+    <div class="collection-header">
+      <span class="pill">کلکسیون کامل</span>
+      <h2>سایر طعم‌های خانواده میهن</h2>
+      <p>از بستنی‌های خانوادگی رویال برای دورهمی‌ها تا قیفی‌های کلاسیک و لیوانی‌های محبوب، تمامی محصولات حاضر در صحنه را بشناسید.</p>
+    </div>
+
+    <div class="filter-tabs">
+      <button class="filter-btn active" data-filter="all">همه محصولات</button>
+      <button class="filter-btn" data-filter="family">خانوادگی و سطلی</button>
+      <button class="filter-btn" data-filter="cone">قیفی و لیوانی</button>
+    </div>
+
+    <div class="collection-grid">
+      <div class="flavor-card" data-category="family">
+        <span class="flavor-tag">بستنی خانوادگی</span>
+        <h3>رویال زعفرانی و پسته</h3>
+        <p>بستنی سنتی ممتاز با عطر زعفران خالص ایرانی و مغز پسته سبز فراوان، مناسب مهمانی‌ها و جمع‌های خانوادگی.</p>
+        <div class="flavor-footer">
+          <span>سری رویال</span>
+          <span>۱.۵ لیتری</span>
+        </div>
+      </div>
+
+      <div class="flavor-card" data-category="family">
+        <span class="flavor-tag">بستنی خانوادگی</span>
+        <h3>رویال شکلاتی دبل</h3>
+        <p>ترکیب غنی بستنی شکلاتی با رگه‌های سس کاکائو و تکه‌های شکلات تلخ برای طرفداران طعم‌های شکلاتی.</p>
+        <div class="flavor-footer">
+          <span>سری رویال</span>
+          <span>۱.۵ لیتری</span>
+        </div>
+      </div>
+
+      <div class="flavor-card" data-category="cone">
+        <span class="flavor-tag">بستنی قیفی</span>
+        <h3>قیفی کارنیلو</h3>
+        <p>نان ویفر ترد و طلایی همراه با بستنی خامه‌ای و سس شکلات و کارامل در نوک قیف.</p>
+        <div class="flavor-footer">
+          <span>کلاسیک</span>
+          <span>۱۰۰ گرم</span>
+        </div>
+      </div>
+
+      <div class="flavor-card" data-category="cone">
+        <span class="flavor-tag">بستنی لیوانی</span>
+        <h3>لیوانی پریما وانیل و شکلات</h3>
+        <p>بافت نرم و خامه‌ای دو رنگ در بسته‌بندی لیوانی کاربردی با طعم نوستالژیک و محبوب.</p>
+        <div class="flavor-footer">
+          <span>لیوانی</span>
+          <span>۱۱۰ گرم</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    مفهوم طراحی و اجرای تجربه تعاملی وب (Interactive Storytelling Showcase) • طراحی‌شده برای ارائه به برندها
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+
+  <script>
+    gsap.registerPlugin(ScrollTrigger);
+
+    const heroVideo = document.getElementById("hero-video");
+    gsap.to(".step-1", { opacity: 1, y: "-50%", duration: 0.8 });
+
+    let targetTime = 0;
+    let currentSmoothTime = 0;
+
+    function setupHeroScroll() {
+      if (heroVideo.dataset.ready) return;
+      heroVideo.dataset.ready = "true";
+
+      heroVideo.play().then(() => {
+        heroVideo.pause();
+        heroVideo.currentTime = 0;
+      }).catch(() => {});
+
+      const duration = heroVideo.duration || 10.5;
+      const isMobile = window.innerWidth < 768;
+
+      const tl = gsap.timeline({
+        scrollTrigger: {
+          trigger: ".hero-wrapper",
+          start: "top top",
+          end: isMobile ? "+=3200" : "+=5500",
+          pin: true,
+          scrub: 0.8,
+          onUpdate: (self) => {
+            targetTime = self.progress * duration;
+          }
+        }
+      });
+
+      gsap.ticker.add(() => {
+        if (Math.abs(targetTime - currentSmoothTime) > 0.001) {
+          currentSmoothTime += (targetTime - currentSmoothTime) * 0.14;
+          if (heroVideo.readyState >= 2) {
+            heroVideo.currentTime = currentSmoothTime;
+          }
+        }
+      });
+
+      tl.to(".step-1", { opacity: 0, y: "-65%", duration: 0.12 }, 0.08)
+        .to(".scroll-cue", { opacity: 0, duration: 0.1 }, 0.08);
+      tl.to(".step-2", { opacity: 1, y: -10, duration: 0.15 }, 0.25)
+        .to(".step-2", { opacity: 0, y: -25, duration: 0.15 }, 0.62);
+      tl.to(".step-3", { opacity: 1, y: 10, duration: 0.18 }, 0.72);
+    }
+
+    if (heroVideo.readyState >= 1) setupHeroScroll();
+    else heroVideo.addEventListener("loadedmetadata", setupHeroScroll);
+
+    document.querySelectorAll(".product-stage").forEach((stage, index) => {
+      const info = stage.querySelector(".stage-info");
+      const visual = stage.querySelector(".stage-visual");
+      const img = visual.querySelector("img");
+
+      gsap.from(info, {
+        opacity: 0,
+        y: 45,
+        duration: 1,
+        ease: "power3.out",
+        scrollTrigger: {
+          trigger: stage,
+          start: "top 75%",
+          end: "top 35%",
+          scrub: 1
+        }
+      });
+
+      gsap.fromTo(img,
+        { scale: 1.15 },
+        {
+          scale: 1.0,
+          ease: "none",
+          scrollTrigger: {
+            trigger: stage,
+            start: "top bottom",
+            end: "bottom top",
+            scrub: 1
+          }
+        }
+      );
+
+      gsap.to(visual, {
+        y: -12,
+        duration: 2.6 + index * 0.3,
+        repeat: -1,
+        yoyo: true,
+        ease: "sine.inOut"
+      });
+
+      stage.addEventListener("mousemove", (e) => {
+        if (window.innerWidth < 900) return;
+        const rect = visual.getBoundingClientRect();
+        const x = (e.clientX - rect.left) / rect.width - 0.5;
+        const y = (e.clientY - rect.top) / rect.height - 0.5;
+        gsap.to(visual, {
+          rotateY: x * 10,
+          rotateX: -y * 10,
+          duration: 0.6,
+          ease: "power2.out"
+        });
+      });
+
+      stage.addEventListener("mouseleave", () => {
+        gsap.to(visual, {
+          rotateY: 0,
+          rotateX: 0,
+          duration: 0.8,
+          ease: "power2.out"
+        });
+      });
+    });
+
+    const filterBtns = document.querySelectorAll(".filter-btn");
+    const cards = document.querySelectorAll(".flavor-card");
+
+    filterBtns.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterBtns.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.dataset.filter;
+
+        cards.forEach((card) => {
+          if (filter === "all" || card.dataset.category === filter) {
+            card.style.display = "block";
+            gsap.fromTo(card, { opacity: 0, scale: 0.94 }, { opacity: 1, scale: 1, duration: 0.4 });
+          } else {
+            card.style.display = "none";
+          }
+        });
+      });
+    });
+  </script>
+</body>
+</html>
